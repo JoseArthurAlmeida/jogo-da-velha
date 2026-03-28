@@ -6,12 +6,13 @@ const tamanhoTabuleiro = larguraTela * 0.8;
 const quadradoTabuleiro = tamanhoTabuleiro / 3;
 
 interface QuadradoTabuleiroProps {
-  valor: string;
+  valor: string | null;
+  onPress: () => void;
 }
 
-export default function QuadradoTabuleiro({ valor }: QuadradoTabuleiroProps) {
+export default function QuadradoTabuleiro({ valor, onPress }: QuadradoTabuleiroProps) {
   return (
-    <TouchableOpacity style={styles.quadrado} activeOpacity={0.7}>
+    <TouchableOpacity style={styles.quadrado} activeOpacity={0.7} onPress={onPress}>
       <Text style={[styles.texto, valor === 'X' ? styles.xText : styles.oText]}>
         {valor}
       </Text>
