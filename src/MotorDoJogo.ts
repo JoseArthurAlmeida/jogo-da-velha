@@ -1,23 +1,26 @@
-export type Jogador = 'X' | 'O' | null;
+export type Jogador = 'X' | 'O';
+type Celula = Jogador | null;
 
 export class Tabuleiro {
-    private grid: Jogador[];
+    private grid: Celula[];
 
     constructor() {
         this.grid = Array(9).fill(null);
     }
 
-    getGrid(): Jogador[] {
-        return this.grid;
+    getGrid(): Celula[] {
+        return [...this.grid];
     }
 
     obterMovimentosDisponiveis(): number[] {
         return this.grid
-            .map((valor, index) => (valor === null ? index : -1))
-            .filter((index) => index !== -1);
+            .map((valor, index) => valor === null ? index : null)
+            .filter((index): index is number => index !== null);
     }
 
     fazerJogada(posicao: number, jogador: Jogador): boolean {
+        if (posicao < 0 || posicao > 8) return false;
+
         if (this.grid[posicao] === null) {
             this.grid[posicao] = jogador;
             return true;
@@ -39,7 +42,7 @@ export class Tabuleiro {
             }
         }
 
-        if (this.obterMovimentosDisponiveis().length === 0) {
+        if (!this.grid.includes(null)) {
             return 'Empate';
         }
 
