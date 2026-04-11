@@ -4,16 +4,24 @@ import Placar from '../src/components/Placar';
 import Tabuleiro from '../src/components/Tabuleiro';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useJogoDaVelha } from '../src/hooks/useJogoDaVelha'; 
+
 export default function Index() {
+  const { board, placarHumano, placarCpu, realizarJogada, zerarPlacar } = useJogoDaVelha();
+
   return (
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Jogo da Velha</Text>
 
-      <Placar pontuacaoJogador={3} pontuacaoComputador={1} />
+      <Placar pontuacaoJogador={placarHumano} pontuacaoComputador={placarCpu} />
 
-      <Tabuleiro />
+      <Tabuleiro board={board} onPress={realizarJogada} />
 
-      <TouchableOpacity style={styles.resetButton} activeOpacity={0.8}>
+      <TouchableOpacity 
+        style={styles.resetButton} 
+        activeOpacity={0.8} 
+        onPress={zerarPlacar}
+      >
         <Text style={styles.resetButtonText}>Reiniciar Jogo</Text>
       </TouchableOpacity>
     </SafeAreaView>
